@@ -30,7 +30,7 @@ private:
 
                 if (FaildLoginCount == 3)
                 {
-                    cout << "\nYour are Locked after 3 faild trails \n\n";
+                    cout << "\nYour are Locked after 3 failed trails \n\n";
                     return false;
                 }
 

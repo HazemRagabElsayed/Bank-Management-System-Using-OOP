@@ -9,7 +9,7 @@
 
 using namespace std;
 
-class clsClientListScreen : protected clsScreen
+class clsListClientsScreen : protected clsScreen
 {
 private:
     static void _PrintClientRecordLine(clsBankClient Client)
