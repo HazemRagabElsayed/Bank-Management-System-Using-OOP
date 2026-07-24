@@ -9,7 +9,7 @@
 #include "clsUpdateClientScreen.h"
 #include "clsFindClientScreen.h"
 #include "clsTransactionsScreen.h"
-#include "clsManageUsersMenueScreen.h"
+#include "clsManageUsersScreen.h"
 #include "clsLoginRegisterScreen.h"
 #include "clsCurrencyExchangeScreen.h"
 #include "Global.h"
