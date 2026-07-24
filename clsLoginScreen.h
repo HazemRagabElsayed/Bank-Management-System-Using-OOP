@@ -1,63 +1,72 @@
 #pragma once
 
+#include <iostream>
 #include "clsScreen.h"
+#include "clsUser.h"
+#include <iomanip>
+#include "clsShowMainMenueScreen.h"
 
-
-//Need to be implemented again
-class clsLoginScreen:protected clsScreen
+class clsLoginScreen :protected clsScreen
 {
-	
+
 private:
 
-	static void _Login() {
+    static  bool _Login()
+    {
+        bool LoginFaild = false;
+        short FaildLoginCount = 0;
 
-		string UserName;
-		string Password;
-		bool LoginFailed = false;
+        string Username, Password;
+        do
+        {
 
-		do {
+            if (LoginFaild)
+            {
+                FaildLoginCount++;
 
-			if (LoginFailed) {
+                cout << "\nInvlaid Username/Password!";
+                cout << "\nYou have " << (3 - FaildLoginCount)
+                    << " Trial(s) to login.\n\n";
 
-				clsUtil::NewLineWithoutErasingBuffer();
-				cout << "Invalid User Name/Password!";
-				clsUtil::NewLineWithoutErasingBuffer();
-				clsUtil::NewLineWithoutErasingBuffer();
+                if (FaildLoginCount == 3)
+                {
+                    cout << "\nYour are Locked after 3 faild trails \n\n";
+                    return false;
+                }
 
-			}
+            }
 
-			cout << "Enter User Name: ";
-			UserName = clsInputValidate::ReadString();
-			cout << "Enter Password: ";
-			Password = clsInputValidate::ReadString();
+            cout << "Enter Username? ";
+            cin >> Username;
 
-			CurrentUser = clsUser::Find(UserName, Password);
+            cout << "Enter Password? ";
+            cin >> Password;
 
-			LoginFailed = CurrentUser.IsEmpty();
+            CurrentUser = clsUser::Find(Username, Password);
 
-		} while (LoginFailed);
+            LoginFaild = CurrentUser.IsEmpty();
 
-	}
+        } while (LoginFaild);
+
+        //CurrentUser.SaveLogin();
+        CurrentUser.RegisterLogIn();
+
+        clsMainScreen::ShowMainMenue();
+
+        return true;
+
+    }
 
 public:
 
-	static bool ShowLoginScreen() {
 
-		_DrawHeader("\t\t\t\t\t\tLogin Screen");
+    static bool ShowLoginScreen()
+    {
+        system("cls");
+        _DrawScreenHeader("\t  Login Screen");
+        return _Login();
 
-		clsUtil::NewLineWithoutErasingBuffer();
-
-		_Login();
-
-		system("cls");
-
-		clsShowMainMenueScreen::ShowMainMenueScreen();
-
-		return true;
-
-	}
-
-
+    }
 
 };
 

@@ -1,82 +1,60 @@
 #pragma once
-
+#include <iostream>
 #include "clsScreen.h"
+#include "clsPerson.h"
+#include "clsUser.h"
+#include "clsInputValidate.h"
 
-class clsFindUserScreen:protected clsScreen
+class clsFindUserScreen :protected clsScreen
 {
+
 private:
+    static void _PrintUser(clsUser User)
+    {
+        cout << "\nUser Card:";
+        cout << "\n___________________";
+        cout << "\nFirstName   : " << User.FirstName;
+        cout << "\nLastName    : " << User.LastName;
+        cout << "\nFull Name   : " << User.FullName();
+        cout << "\nEmail       : " << User.Email;
+        cout << "\nPhone       : " << User.Phone;
+        cout << "\nUserName    : " << User.UserName;
+        cout << "\nPassword    : " << User.Password;
+        cout << "\nPermissions : " << User.Permissions;
+        cout << "\n___________________\n";
 
-	static string _ReadUserName() {
-
-		cout << "Please enter User Name: ";
-		string UserName = clsInputValidate::ReadString();
-
-		while (!clsUser::IsUserExist(UserName)) {
-
-			clsUtil::NewLineWithoutErasingBuffer();
-			cout << "User Name [" << UserName <<
-				"] is not found, choose another one: ";
-			UserName = clsInputValidate::ReadString();
-
-		}
-
-		return UserName;
-	}
-
-
-	static void _PrintUserCard(clsUser& User) {
-
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "User Card:";
-		clsUtil::NewLineWithoutErasingBuffer();
-
-		cout << "____________________________";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "First Name    :" << User.FirstName;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Last Name     :" << User.LastName;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Full Name     :" << User.FullName();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Email         :" << User.Email;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Phone         :" << User.Phone;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "User Name     :" << User.UserName();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Password      :" << User.Password;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Permissions   :" << User.Permissions;
-
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "____________________________";
-
-	}
+    }
 
 public:
-	static void ShowFindUserScreen() {
 
-		_DrawHeader("\t\t\t\t\t   Find User Screen");
+    static void ShowFindUserScreen()
+    {
 
-		string UserName = _ReadUserName();
+        _DrawScreenHeader("\t  Find User Screen");
 
-		clsUser User = clsUser::Find(UserName);
+        string UserName;
+        cout << "\nPlease Enter UserName: ";
+        UserName = clsInputValidate::ReadString();
+        while (!clsUser::IsUserExist(UserName))
+        {
+            cout << "\nUser is not found, choose another one: ";
+            UserName = clsInputValidate::ReadString();
+        }
 
-		if (!User.IsEmpty()) {
-			clsUtil::NewLineWithoutErasingBuffer();
-			cout << "User Found :-)";
-		}
-		else
-		{
-			clsUtil::NewLineWithoutErasingBuffer();
-			cout << "User Not Found :-)";
-		}
+        clsUser User1 = clsUser::Find(UserName);
 
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
+        if (!User1.IsEmpty())
+        {
+            cout << "\nUser Found :-)\n";
+        }
+        else
+        {
+            cout << "\nUser Was not Found :-(\n";
+        }
 
-		_PrintUserCard(User);
+        _PrintUser(User1);
 
-	}
+    }
+
 };
 

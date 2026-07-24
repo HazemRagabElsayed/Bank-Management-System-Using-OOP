@@ -1,59 +1,73 @@
 #pragma once
 
-#include "clsScreen.h"
-#include "clsBankClient.h"
+#include <iostream>
 #include <iomanip>
+#include "clsScreen.h"
+#include "clsUtil.h"
+#include "clsInputValidate.h"
+#include "clsBankClient.h"
 
-class clsListClientsScreen:protected clsScreen
+using namespace std;
+
+class clsClientListScreen : protected clsScreen
 {
-
 private:
+    static void _PrintClientRecordLine(clsBankClient Client)
+    {
 
-	static void _PrintClientRecord(clsBankClient& Client) {
+        cout << setw(8) << left << "" << "| " << setw(15) << left << Client.AccountNumber();
+        cout << "| " << setw(20) << left << Client.FullName();
+        cout << "| " << setw(12) << left << Client.Phone;
+        cout << "| " << setw(20) << left << Client.Email;
+        cout << "| " << setw(10) << left << Client.PinCode;
+        cout << "| " << setw(12) << left << Client.AccountBalance;
 
-		cout << left << setw(12) << "" << setw(18) << "| " + Client.AccountNumber()
-			<< setw(24) << "| " + Client.FullName()
-			<< setw(12) << "| " + Client.Phone
-			<< setw(21) << "| " + Client.Email
-			<< setw(12) << "| " + Client.PinCode;
-		    cout << "| " << setw(9) << left << Client.AccountBalance;
+    }
 
-	} 
-	 
-public: 
-	static void ShowListClientsScreen() {
+public:
 
-		if (!_CheckAccessRights(clsUser::enPermissions::ShowClientList)) {
-			return;
-		}
 
-		vector <clsBankClient> Clients = clsBankClient::GetClientsList();
+    static void ShowClientsList()
+    {
 
-		_DrawHeader("\t\t\t\t\t\tClient List Screen",
-			"\t\t\t\t\t\t(" + to_string(Clients.size()) + ")" + "  Client(s).");
+        if(!CheckAccessRights(clsUser::enPermissions::pListClients))
+        {
+            return;
+        }
 
-		cout << left << setw(12) << "" << "_________________________________________________________________________________________________";
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << left << setw(12) <<"" <<setw(18)<< "| Account Number"
-			<< setw(24) << "| Client Name"
-			<< setw(12) << "| Phone"
-			<< setw(21) << "| Email"
-			<< setw(12) << "| PinCode"
-			<< setw(9) << "| Balance";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << left << setw(12) << "" << "_________________________________________________________________________________________________";
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
-		for (clsBankClient& Client : Clients) {
+        vector <clsBankClient> vClients = clsBankClient::GetClientsList();
+        string Title = "\t  Client List Screen";
+        string SubTitle = "\t    (" + to_string(vClients.size()) + ") Client(s).";
 
-			_PrintClientRecord(Client);
-			clsUtil::NewLineWithoutErasingBuffer();
+        _DrawScreenHeader(Title, SubTitle);
 
-		}
 
-		cout << left << setw(12) << "" << "_________________________________________________________________________________________________";
+        cout << setw(8) << left << "" << "\n\t_______________________________________________________";
+        cout << "_________________________________________\n" << endl;
 
-	}
+        cout << setw(8) << left << "" << "| " << left << setw(15) << "Accout Number";
+        cout << "| " << left << setw(20) << "Client Name";
+        cout << "| " << left << setw(12) << "Phone";
+        cout << "| " << left << setw(20) << "Email";
+        cout << "| " << left << setw(10) << "Pin Code";
+        cout << "| " << left << setw(12) << "Balance";
+        cout << setw(8) << left << "" << "\n\t_______________________________________________________";
+        cout << "_________________________________________\n" << endl;
+
+        if (vClients.size() == 0)
+            cout << "\t\t\t\tNo Clients Available In the System!";
+        else
+
+            for (clsBankClient Client : vClients)
+            {
+
+                _PrintClientRecordLine(Client);
+                cout << endl;
+            }
+
+        cout << setw(8) << left << "" << "\n\t_______________________________________________________";
+        cout << "_________________________________________\n" << endl;
+
+    }
 };
 

@@ -1,99 +1,73 @@
 #pragma once
-
+#include <iostream>
 #include "clsScreen.h"
+#include "clsPerson.h"
+#include "clsBankClient.h"
+#include "clsInputValidate.h"
 
-
-class clsDeleteClientScreen:protected clsScreen
+class clsDeleteClientScreen :protected clsScreen
 {
+
 private:
+    static void _PrintClient(clsBankClient Client)
+    {
+        cout << "\nClient Card:";
+        cout << "\n___________________";
+        cout << "\nFirstName   : " << Client.FirstName;
+        cout << "\nLastName    : " << Client.LastName;
+        cout << "\nFull Name   : " << Client.FullName();
+        cout << "\nEmail       : " << Client.Email;
+        cout << "\nPhone       : " << Client.Phone;
+        cout << "\nAcc. Number : " << Client.AccountNumber();
+        cout << "\nPassword    : " << Client.PinCode;
+        cout << "\nBalance     : " << Client.AccountBalance;
+        cout << "\n___________________\n";
 
-	static string _ReadAccountNumber() {
-		cout << "Please enter Account Number: ";
-		string AccountNumber = clsInputValidate::ReadString();
+    }
 
-		while (!clsBankClient::IsClientExist(AccountNumber)) {
-
-			cout << "Account Number [" << AccountNumber <<
-				"] is not found, choose another one: ";
-			AccountNumber = clsInputValidate::ReadString();
-			clsUtil::NewLineWithoutErasingBuffer();
-
-		}
-
-		return AccountNumber;
-
-	}
-
-	static void _PrintClientCard(clsBankClient& Client) {
-
-		cout << "Client Card:";
-		clsUtil::NewLineWithoutErasingBuffer();
-
-		cout << "____________________________";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "First Name    :" << Client.FirstName;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Last Name     :" << Client.LastName;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Full Name     :" << Client.FullName();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Email         :" << Client.Email;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Phone         :" << Client.Phone;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Acc. Number   :" << Client.AccountNumber();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Password      :" << Client.PinCode;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Balance       :" << Client.AccountBalance;
-
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "____________________________";
-
-	}
 public:
-	static void ShowDeleteClientScreen() {
+    static void ShowDeleteClientScreen()
+    {
+        if (!CheckAccessRights(clsUser::enPermissions::pDeleteClient))
+        {
+            return;
+        }
 
-		if (!_CheckAccessRights(clsUser::enPermissions::DeleteClient)) {
-			return;
-		}
+        _DrawScreenHeader("\tDelete Client Screen");
 
-		_DrawHeader("\t\t\t\t\t    Delete Client Screen");
+        string AccountNumber = "";
 
-		string AccountNumber = _ReadAccountNumber();
-		clsUtil::NewLineWithoutErasingBuffer();
+        cout << "\nPlease Enter Account Number: ";
+        AccountNumber = clsInputValidate::ReadString();
+        while (!clsBankClient::IsClientExist(AccountNumber))
+        {
+            cout << "\nAccount number is not found, choose another one: ";
+            AccountNumber = clsInputValidate::ReadString();
+        }
 
-		clsBankClient Client = clsBankClient::Find(AccountNumber);
+        clsBankClient Client1 = clsBankClient::Find(AccountNumber);
+        _PrintClient(Client1);
 
-		_PrintClientCard(Client);
-		
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
+        cout << "\nAre you sure you want to delete this client y/n? ";
 
-		cout << "Are you sure you want to delete this client y/n? ";
-		char Answer;
-		cin >> Answer;
-		if (toupper(Answer) == 'Y')
-		{
-			if (Client.Delete()) {
+        char Answer = 'n';
+        cin >> Answer;
 
-				clsUtil::NewLineWithoutErasingBuffer();
-				cout << "Client Deleted Successfully :-)";
-				clsUtil::NewLineWithoutErasingBuffer();
-				clsUtil::NewLineWithoutErasingBuffer();
-				_PrintClientCard(Client);
+        if (Answer == 'y' || Answer == 'Y')
+        {
 
-			}
-			else
-			{
 
-			}
-		}
-		else {
+            if (Client1.Delete())
+            {
+                cout << "\nClient Deleted Successfully :-)\n";
+                _PrintClient(Client1);
+            }
+            else
+            {
+                cout << "\nError Client Was not Deleted\n";
+            }
+        }
+    }
 
-		}
-		
-
-	}
 };
 

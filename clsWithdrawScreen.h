@@ -1,150 +1,86 @@
 #pragma once
 
+#include <iostream>
 #include "clsScreen.h"
+#include "clsBankClient.h"
+#include "clsInputValidate.h"
 
-class clsWithdrawScreen:protected clsScreen
+class clsWithDrawScreen : protected clsScreen
 {
 private:
 
-	static string _ReadAccountNumber() {
+    static void _PrintClient(clsBankClient Client)
+    {
+        cout << "\nClient Card:";
+        cout << "\n___________________";
+        cout << "\nFirstName   : " << Client.FirstName;
+        cout << "\nLastName    : " << Client.LastName;
+        cout << "\nFull Name   : " << Client.FullName();
+        cout << "\nEmail       : " << Client.Email;
+        cout << "\nPhone       : " << Client.Phone;
+        cout << "\nAcc. Number : " << Client.AccountNumber();
+        cout << "\nPassword    : " << Client.PinCode;
+        cout << "\nBalance     : " << Client.AccountBalance;
+        cout << "\n___________________\n";
 
-		cout << "Please enter Account Number: ";
-		string AccountNumber = clsInputValidate::ReadString();
+    }
 
-		while (!clsBankClient::IsClientExist(AccountNumber)) {
-
-			clsUtil::NewLineWithoutErasingBuffer();
-			cout << "Client with [" << AccountNumber <<
-				"] does not exist.";
-			clsUtil::NewLineWithoutErasingBuffer();
-			clsUtil::NewLineWithoutErasingBuffer();
-			cout << "Please enter Account Number: ";
-			AccountNumber = clsInputValidate::ReadString();
-
-		}
-
-		return AccountNumber;
-
-	}
-
-	static float _ReadWithdrawAmount() {
-
-		cout << "please enter withdraw amount?";
-
-		clsUtil::NewLineWithoutErasingBuffer();
-
-		float WithdrawAmount = clsInputValidate::ReadNumber<float>();
-
-		return WithdrawAmount;
-	}
-
-	static void _PrintClientCard(clsBankClient& Client) {
-
-		cout << "Client Card:";
-		clsUtil::NewLineWithoutErasingBuffer();
-
-		cout << "____________________________";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "First Name    :" << Client.FirstName;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Last Name     :" << Client.LastName;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Full Name     :" << Client.FullName();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Email         :" << Client.Email;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Phone         :" << Client.Phone;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Acc. Number   :" << Client.AccountNumber();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Password      :" << Client.PinCode;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Balance       :" << Client.AccountBalance;
-
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "____________________________";
-
-	}
+    static string _ReadAccountNumber()
+    {
+        string AccountNumber = "";
+        cout << "\nPlease enter AccountNumber? ";
+        cin >> AccountNumber;
+        return AccountNumber;
+    }
 
 public:
-	static void ShowWithdrawScreen() {
 
-		_DrawHeader("\t\t\t\t\t   WithDraw Screen");
+    static void ShowWithdrawScreen()
+    {
+        _DrawScreenHeader("\t   Withdraw Screen");
 
-		clsUtil::NewLineWithoutErasingBuffer();
-
-
-		string AccountNumber = _ReadAccountNumber();
-
-		clsBankClient Client = clsBankClient::Find(AccountNumber);
-
-		clsUtil::NewLineWithoutErasingBuffer();
-
-		_PrintClientCard(Client);
-
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
-
-		float WithdrawAmount = _ReadWithdrawAmount();
-
-		clsUtil::NewLineWithoutErasingBuffer();
-
-		cout << "Are you sure you want to perform this transaction? y/n? ";
-
-		char Answer;
-		cin >> Answer;
-
-		clsUtil::NewLineWithoutErasingBuffer();
-
-		switch (tolower(Answer)) {
-
-		case 'y':
-
-			if (Client.Withdraw(WithdrawAmount)) {
-
-				cout << "Amount Withdraw Successfully.";
-
-				clsUtil::NewLineWithoutErasingBuffer();
-				clsUtil::NewLineWithoutErasingBuffer();
-
-				cout << "New Balance Is: " << Client.AccountBalance;
+        string AccountNumber = _ReadAccountNumber();
 
 
+        while (!clsBankClient::IsClientExist(AccountNumber))
+        {
+            cout << "\nClient with [" << AccountNumber << "] does not exist.\n";
+            AccountNumber = _ReadAccountNumber();
+        }
 
-			}
-			else {
+        clsBankClient Client1 = clsBankClient::Find(AccountNumber);
+        _PrintClient(Client1);
 
-				cout << "Cannot withdraw, Insuffecient Balance!";
 
-				clsUtil::NewLineWithoutErasingBuffer();
-				clsUtil::NewLineWithoutErasingBuffer();
+        double Amount = 0;
+        cout << "\nPlease enter Withdraw amount? ";
+        Amount = clsInputValidate::ReadNumber<double>();
 
-				cout << "Amount to withdraw is : " << WithdrawAmount;
-				
-				clsUtil::NewLineWithoutErasingBuffer();
-				clsUtil::NewLineWithoutErasingBuffer();
+        cout << "\nAre you sure you want to perform this transaction? ";
+        char Answer = 'n';
+        cin >> Answer;
 
-				cout << "Your Balance is : " << Client.AccountBalance;
+        if (Answer == 'Y' || Answer == 'y')
+        {
+            if (Client1.Withdraw(Amount))
+            {
+                cout << "\nAmount Withdrew Successfully.\n";
+                cout << "\nNew Balance Is: " << Client1.AccountBalance;
+            }
+            else
+            {
+                cout << "\nCannot withdraw, Insuffecient Balance!\n";
+                cout << "\nAmout to withdraw is: " << Amount;
+                cout << "\nYour Balance is: " << Client1.AccountBalance;
 
-			}
+            }
+        }
+        else
+        {
+            cout << "\nOperation was cancelled.\n";
+        }
 
-			break;
+    }
 
-		case 'n':
-
-			cout << "Operation was cancelled";
-
-			break;
-
-		default:
-			cout << "Error Invalid Answer";
-			break;
-
-		}
-
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
-
-	}
 };
 

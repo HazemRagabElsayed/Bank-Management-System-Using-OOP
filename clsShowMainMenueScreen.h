@@ -1,162 +1,211 @@
 #pragma once
 
 #include "clsScreen.h"
+#include "clsUtil.h"
 #include "clsInputValidate.h"
 #include "clsListClientsScreen.h"
 #include "clsAddNewClientScreen.h"
 #include "clsDeleteClientScreen.h"
 #include "clsUpdateClientScreen.h"
 #include "clsFindClientScreen.h"
-#include "clsTransactionsMenueScreen.h"
+#include "clsTransactionsScreen.h"
 #include "clsManageUsersMenueScreen.h"
+#include "clsLoginRegisterScreen.h"
+#include "clsCurrencyExchangeScreen.h"
+#include "Global.h"
 
-class clsShowMainMenueScreen : protected clsScreen
+using namespace std;
+
+class clsMainScreen :protected clsScreen
 {
 
+
 private:
-	static void _ShowListClientsScreen() {
-		//cout << "List Clients Screen Will be here";
-		clsListClientsScreen::ShowListClientsScreen();
-	}
-	static void _ShowAddNewClientScreen() {
-		//cout << "Add New Client Screen Will be here";
-		clsAddNewClientScreen::ShowAddNewClientScreen();
-	}
-	static void _ShowDeleteClientScreen() {
-		//cout << "Delete Client Screen Will be here";
-		clsDeleteClientScreen::ShowDeleteClientScreen();
+    enum enMainMenueOptions {
+        eListClients = 1, eAddNewClient = 2, eDeleteClient = 3,
+        eUpdateClient = 4, eFindClient = 5, eShowTransactionsMenue = 6,
+        eManageUsers = 7,eLoginRegister = 8,eCurrencyExchange = 9, eExit = 10
+    };
 
-	}
-	static void _ShowUpdateClientScreen() {
-		//cout << "Update Client Screen Will be here";
-		clsUpdateClientScreen::ShowUpdateClientScreen();
-	}
-	static void _ShowFindClientScreen() {
-		//cout << "Find Client Screen Will be here";
-		clsFindClientScreen::ShowFindClientScreen();
-	}
-	static void _ShowTransactionsMenueScreen() {
-		//cout << "Transactoins Menue Screen Will be here";
-		clsTransactionsMenueScreen::ShowTransactionsMenueScreen();
-	}
-	static void _ShowManageUsersMenueScreen() {
-		//cout << "Manage Users Menue Screen Will be here";
-		clsManageUsersMenueScreen::ShowManageUsersMenueScreen();
-	}
+    static short _ReadMainMenueOption()
+    {
+        cout << setw(37) << left << "" << "Choose what do you want to do? [1 to 10]? ";
+        short Choice = clsInputValidate::ReadNumberBetween<short>(1, 10, "Enter Number between 1 to 10? ");
+        return Choice;
+    }
 
-	static void _GoBackToMainMenue() {
+    static  void _GoBackToMainMenue()
+    {
+        cout << setw(37) << left << "" << "\n\tPress any key to go back to Main Menue...\n";
 
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineAndEraseBuffer();
-		cout << "\t    Press any key to go back to main menue";
-		system("pause > 0");
-		system("cls");
-		ShowMainMenueScreen();
-	}
+        system("pause>0");
+        ShowMainMenue();
+    }
 
-	static void _Logout() {
-		CurrentUser = clsUser::Find("", "");
-	}
+    static void _ShowAllClientsScreen()
+    {
+        //  cout << "\nClient List Screen Will be here...\n";
+        clsClientListScreen::ShowClientsList();
 
-	enum enMainMenueOption {
-		enListClients = 1,
-		enAddNewClient = 2,
-		enDeleteClient = 3,
-		enUpdateClient = 4,
-		enFindClient = 5,
-		enTransactoinsMenue = 6,
-		enManageUsersMenue = 7,
-		enLogout = 8
+    }
 
-	};
+    static void _ShowAddNewClientsScreen()
+    {
+        // cout << "\nAdd New Client Screen Will be here...\n";
+        clsAddNewClientScreen::ShowAddNewClientScreen();
+    }
 
-	static enMainMenueOption _ReadMainMenueOption() {
+    static void _ShowDeleteClientScreen()
+    {
+        //cout << "\nDelete Client Screen Will be here...\n";
+        clsDeleteClientScreen::ShowDeleteClientScreen();
 
-		short MainMenueOption = 
-			clsInputValidate::ReadNumberBetween<short>(1,8,
-				"\t\t\t\tWrong Choice, Choose what do you want to do? [1 to 8]? ");
-		return enMainMenueOption(MainMenueOption);
+    }
 
-	}
+    static void _ShowUpdateClientScreen()
+    {
+        //cout << "\nUpdate Client Screen Will be here...\n";
+        clsUpdateClientScreen::ShowUpdateClientScreen();
 
-	static void _PerformMainMenueOption(enMainMenueOption MainMenueOption) {
+    }
 
-		switch (MainMenueOption) {
-		case enListClients:
-			system("cls");
-			_ShowListClientsScreen();
-			_GoBackToMainMenue();
-			break;
-		case enAddNewClient:
-			system("cls");
-			_ShowAddNewClientScreen();
-			_GoBackToMainMenue();
-			break;
-		case enDeleteClient:
-			system("cls");
-			_ShowDeleteClientScreen();
-			_GoBackToMainMenue();
-			break;
-		case enUpdateClient:
-			system("cls");
-			_ShowUpdateClientScreen();
-			_GoBackToMainMenue();
-			break;
-		case enFindClient:
-			system("cls");
-			_ShowFindClientScreen();
-			_GoBackToMainMenue();
-			break;
-		case enTransactoinsMenue:
-			system("cls");
-			_ShowTransactionsMenueScreen();
-			_GoBackToMainMenue();
-			break;
-		case enManageUsersMenue:
-			system("cls");
-			_ShowManageUsersMenueScreen();
-			_GoBackToMainMenue();
-			break;
-		case enLogout:
-			system("cls");
-			_Logout();
-			break;
-		}
+    static void _ShowFindClientScreen()
+    {
+        //cout << "\nFind Client Screen Will be here...\n";
+        clsFindClientScreen::ShowFindClientScreen();
+    }
 
-	}
+    static void _ShowTransactionsMenue()
+    {
+        //cout << "\nTransactions Menue Will be here...\n";
+        clsTransactionsScreen::ShowTransactionsMenue();
+
+    }
+
+    static void _ShowManageUsersMenue()
+    {
+        //cout << "\nUsers Menue Will be here...\n";
+        clsManageUsersScreen::ShowManageUsersMenue();
+
+    }
+
+    static void _ShowLoginRegisterScreen() {
+        // cout << "\nLogin Register Will be here...\n";
+        clsLoginRegisterScreen::ShowLoginRegisterScreen();
+    }
+
+    static void _ShowCurrencyExchangeMenue() {
+        // cout << "\nCurrency Exchange Will be here...\n";
+        clsCurrencyExchangeScreen::ShowCurrencyExchangeMenue();
+    }
+
+    //static void _ShowEndScreen()
+    //{
+    //    cout << "\nEnd Screen Will be here...\n";
+    //
+    //}
+
+    static void _Logout() {
+        CurrentUser = clsUser::Find("", "");
+        // then it will go back to main function.
+    }
+
+    static void _PerfromMainMenueOption(enMainMenueOptions MainMenueOption)
+    {
+        switch (MainMenueOption)
+        {
+        case enMainMenueOptions::eListClients:
+        {
+            system("cls");
+            _ShowAllClientsScreen();
+            _GoBackToMainMenue();
+            break;
+        }
+        case enMainMenueOptions::eAddNewClient:
+            system("cls");
+            _ShowAddNewClientsScreen();
+            _GoBackToMainMenue();
+            break;
+
+        case enMainMenueOptions::eDeleteClient:
+            system("cls");
+            _ShowDeleteClientScreen();
+            _GoBackToMainMenue();
+            break;
+
+        case enMainMenueOptions::eUpdateClient:
+            system("cls");
+            _ShowUpdateClientScreen();
+            _GoBackToMainMenue();
+            break;
+
+        case enMainMenueOptions::eFindClient:
+            system("cls");
+            _ShowFindClientScreen();
+            _GoBackToMainMenue();
+            break;
+
+        case enMainMenueOptions::eShowTransactionsMenue:
+            system("cls");
+            _ShowTransactionsMenue();
+            _GoBackToMainMenue();
+            break;
+
+        case enMainMenueOptions::eManageUsers:
+            system("cls");
+            _ShowManageUsersMenue();
+            _GoBackToMainMenue();
+            break;
+        case enMainMenueOptions::eLoginRegister:
+            system("cls");
+            _ShowLoginRegisterScreen();
+            _GoBackToMainMenue();
+            break;
+        case enMainMenueOptions::eCurrencyExchange:
+            system("cls");
+            _ShowCurrencyExchangeMenue();
+            _GoBackToMainMenue();
+            break;
+
+        case enMainMenueOptions::eExit:
+            system("cls");
+            _Logout();
+            //Login();
+
+            break;
+        }
+
+    }
+
+
 
 public:
-	static void ShowMainMenueScreen() {
-
-		clsScreen::_DrawHeader("\t\t\t\t\t\tMain Screen");
-		clsScreen::_DrawMenueHeader("\t\t\t\t\t\tMain Menue");
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "\t\t\t\t[1] Show Client List.";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "\t\t\t\t[2] Add New Client.";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "\t\t\t\t[3] Delete Client.";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "\t\t\t\t[4] Update Client.";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "\t\t\t\t[5] Find Client.";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "\t\t\t\t[6] Transactons.";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "\t\t\t\t[7] Manage Users.";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "\t\t\t\t[8] Logout.";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "\t\t\t      =================================================";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "\t\t\t\tChoose what do you want to do? [1 to 8]? ";
-		_PerformMainMenueOption(_ReadMainMenueOption());
 
 
-	}
+    static void ShowMainMenue()
+    {
 
+        system("cls");
+        _DrawScreenHeader("\t\tMain Screen");
 
+        cout << setw(37) << left << "" << "===========================================\n";
+        cout << setw(37) << left << "" << "\t\t\tMain Menue\n";
+        cout << setw(37) << left << "" << "===========================================\n";
+        cout << setw(37) << left << "" << "\t[1] Show Client List.\n";
+        cout << setw(37) << left << "" << "\t[2] Add New Client.\n";
+        cout << setw(37) << left << "" << "\t[3] Delete Client.\n";
+        cout << setw(37) << left << "" << "\t[4] Update Client Info.\n";
+        cout << setw(37) << left << "" << "\t[5] Find Client.\n";
+        cout << setw(37) << left << "" << "\t[6] Transactions.\n";
+        cout << setw(37) << left << "" << "\t[7] Manage Users.\n";
+        cout << setw(37) << left << "" << "\t[8] Login Register.\n";
+        cout << setw(37) << left << "" << "\t[9] Currency Exchange.\n";
+        cout << setw(37) << left << "" << "\t[10] Logout.\n";
+        cout << setw(37) << left << "" << "===========================================\n";
+
+        _PerfromMainMenueOption((enMainMenueOptions)_ReadMainMenueOption());
+    }
 
 };
+
 

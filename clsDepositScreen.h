@@ -1,140 +1,79 @@
 #pragma once
 
+#include <iostream>
 #include "clsScreen.h"
+#include "clsBankClient.h"
+#include "clsInputValidate.h"
 
 class clsDepositScreen : protected clsScreen
 {
+
 private:
 
-	static string _ReadAccountNumber() {
+    static void _PrintClient(clsBankClient Client)
+    {
+        cout << "\nClient Card:";
+        cout << "\n___________________";
+        cout << "\nFirstName   : " << Client.FirstName;
+        cout << "\nLastName    : " << Client.LastName;
+        cout << "\nFull Name   : " << Client.FullName();
+        cout << "\nEmail       : " << Client.Email;
+        cout << "\nPhone       : " << Client.Phone;
+        cout << "\nAcc. Number : " << Client.AccountNumber();
+        cout << "\nPassword    : " << Client.PinCode;
+        cout << "\nBalance     : " << Client.AccountBalance;
+        cout << "\n___________________\n";
 
-		cout << "Please enter Account Number: ";
-		string AccountNumber = clsInputValidate::ReadString();
+    }
 
-		while (!clsBankClient::IsClientExist(AccountNumber)) {
+    static string _ReadAccountNumber()
+    {
+        string AccountNumber = "";
+        cout << "\nPlease enter AccountNumber? ";
+        cin >> AccountNumber;
+        return AccountNumber;
+    }
 
-			clsUtil::NewLineWithoutErasingBuffer();
-			cout << "Client with [" << AccountNumber <<
-				"] does not exist.";
-			clsUtil::NewLineWithoutErasingBuffer();
-			clsUtil::NewLineWithoutErasingBuffer();
-			cout << "Please enter Account Number: ";
-			AccountNumber = clsInputValidate::ReadString();
-
-		}
-
-		return AccountNumber;
-
-	}
-
-	static float _ReadDepositAmount() {
-
-		cout << "please enter deposit amount?";
-
-		clsUtil::NewLineWithoutErasingBuffer();
-
-		float DepositAmount = clsInputValidate::ReadNumber<float>();
-
-		return DepositAmount;
-	}
-
-	static void _PrintClientCard(clsBankClient& Client) {
-
-		cout << "Client Card:";
-		clsUtil::NewLineWithoutErasingBuffer();
-
-		cout << "____________________________";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "First Name    :" << Client.FirstName;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Last Name     :" << Client.LastName;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Full Name     :" << Client.FullName();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Email         :" << Client.Email;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Phone         :" << Client.Phone;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Acc. Number   :" << Client.AccountNumber();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Password      :" << Client.PinCode;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Balance       :" << Client.AccountBalance;
-
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "____________________________";
-
-	}
 
 public:
-	static void ShowDepositScreen() {
 
-		_DrawHeader("\t\t\t\t\t   Deposit Screen");
+    static void ShowDepositScreen()
+    {
+        _DrawScreenHeader("\t   Deposit Screen");
 
-		clsUtil::NewLineWithoutErasingBuffer();
+        string AccountNumber = _ReadAccountNumber();
 
 
-		string AccountNumber = _ReadAccountNumber();
+        while (!clsBankClient::IsClientExist(AccountNumber))
+        {
+            cout << "\nClient with [" << AccountNumber << "] does not exist.\n";
+            AccountNumber = _ReadAccountNumber();
+        }
 
-		clsBankClient Client = clsBankClient::Find(AccountNumber);
+        clsBankClient Client1 = clsBankClient::Find(AccountNumber);
+        _PrintClient(Client1);
 
-		clsUtil::NewLineWithoutErasingBuffer();
+        double Amount = 0;
+        cout << "\nPlease enter deposit amount? ";
+        Amount = clsInputValidate::ReadNumber<double>();
 
-		_PrintClientCard(Client);
+        cout << "\nAre you sure you want to perform this transaction? ";
+        char Answer = 'n';
+        cin >> Answer;
 
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
+        if (Answer == 'Y' || Answer == 'y')
+        {
+            Client1.Deposit(Amount);
+            cout << "\nAmount Deposited Successfully.\n";
+            cout << "\nNew Balance Is: " << Client1.AccountBalance;
 
-		float DepositAmount = _ReadDepositAmount();
+        }
+        else
+        {
+            cout << "\nOperation was cancelled.\n";
+        }
 
-		clsUtil::NewLineWithoutErasingBuffer();
+    }
 
-		cout << "Are you sure you want to perform this transaction? y/n? ";
-
-		char Answer;
-		cin >> Answer;
-
-		clsUtil::NewLineWithoutErasingBuffer();
-
-		switch (tolower(Answer)) {
-
-		case 'y':
-
-			if (Client.Deposit(DepositAmount)) {
-
-				cout << "Amount Deposited Successfully.";
-
-				clsUtil::NewLineWithoutErasingBuffer();
-				clsUtil::NewLineWithoutErasingBuffer();
-
-				cout << "New Balance Is: " << Client.AccountBalance;
-
-				
-
-			}
-			else {
-
-				cout << "Error Deposit did not Succeed";
-
-			}
-
-			break;
-
-		case 'n':
-
-			cout << "Operation was cancelled";
-
-			break;
-
-		default:
-			cout << "Error Invalid Answer";
-			break;
-
-		}
-
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
-
-	}
 };
 

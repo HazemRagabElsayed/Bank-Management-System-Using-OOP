@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include "clsUtil.h"
+#include "clsDate.h"
 #include "Global.h"
 
 using namespace std;
@@ -9,49 +10,39 @@ using namespace std;
 class clsScreen
 {
 protected:
+    static void _DrawScreenHeader(string Title, string SubTitle = "")
+    {
+        cout << clsUtil::Tabs(5) << "______________________________________";
+        cout << "\n\n" << clsUtil::Tabs(5) << "  " << Title;
 
-	static void _DrawHeader(string Title, string Subtitle = "") {
+       
 
-		cout << "\t\t\t\t_____________________________________________";
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << Title;
-		clsUtil::NewLineWithoutErasingBuffer();
-		if (Subtitle != "") {
-			cout << Subtitle;
-			clsUtil::NewLineWithoutErasingBuffer();
-		}
+        if (SubTitle != "")
+        {
+            cout << "\n" << clsUtil::Tabs(5) << "  " << SubTitle;
+        }
+        cout << "\n" << clsUtil::Tabs(5) << "______________________________________\n\n";
 
-		cout << "\t\t\t\t_____________________________________________";
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
+        cout << clsUtil::Tabs(5) << "User: " << CurrentUser.UserName << endl;
+        cout << clsUtil::Tabs(5) << "Date: " << clsDate::DateToString(clsDate()) << "\n\n";
+    }
+    static bool CheckAccessRights(clsUser::enPermissions Permission)
+    {
 
+        if (!CurrentUser.CheckAccessPermission(Permission))
+        {
+            cout << "\t\t\t\t\t______________________________________";
+            cout << "\n\n\t\t\t\t\t  Access Denied! Contact your Admin.";
+            cout << "\n\t\t\t\t\t______________________________________\n\n";
+            return false;
+        }
+        else
+        {
+            return true;
+        }
 
-
-
-	}
-
-	static void _DrawMenueHeader(string Title) {
-
-			cout << "\t\t\t      =================================================";
-			clsUtil::NewLineWithoutErasingBuffer();
-			cout << Title;
-			clsUtil::NewLineWithoutErasingBuffer();
-			cout << "\t\t\t      =================================================";
-	
-	}
-
-	//Need to be implemented again
-	static bool _CheckAccessRights(clsUser::enPermissions Permission) {
-
-		if (!CurrentUser.CheckAccessPermissions(Permission)) {
-			_DrawHeader("\t\t\t\t\tAccess Denied! Contact your Admin.");
-			return false;
-		}
-		return true;
-
-	}
-
+    }
+    
 
 };
 

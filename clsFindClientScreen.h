@@ -1,87 +1,64 @@
 #pragma once
-
+#include <iostream>
 #include "clsScreen.h"
+#include "clsPerson.h"
+#include "clsBankClient.h"
+#include "clsInputValidate.h"
 
-class clsFindClientScreen : protected clsScreen
+class clsFindClientScreen :protected clsScreen
 {
+
 private:
+    static void _PrintClient(clsBankClient Client)
+    {
+        cout << "\nClient Card:";
+        cout << "\n___________________";
+        cout << "\nFirstName   : " << Client.FirstName;
+        cout << "\nLastName    : " << Client.LastName;
+        cout << "\nFull Name   : " << Client.FullName();
+        cout << "\nEmail       : " << Client.Email;
+        cout << "\nPhone       : " << Client.Phone;
+        cout << "\nAcc. Number : " << Client.AccountNumber();
+        cout << "\nPassword    : " << Client.PinCode;
+        cout << "\nBalance     : " << Client.AccountBalance;
+        cout << "\n___________________\n";
 
-	static string _ReadAccountNumber() {
-		cout << "Please enter Account Number: ";
-		string AccountNumber = clsInputValidate::ReadString();
-		clsUtil::NewLineWithoutErasingBuffer();
-
-
-		while (!clsBankClient::IsClientExist(AccountNumber)) {
-
-			cout << "Account Number [" << AccountNumber <<
-				"] is not found, choose another one: ";
-			AccountNumber = clsInputValidate::ReadString();
-			clsUtil::NewLineWithoutErasingBuffer();
-
-		}
-
-		return AccountNumber;
-
-	}
-
-
-	static void _PrintClientCard(clsBankClient& Client) {
-
-		cout << "Client Card:";
-		clsUtil::NewLineWithoutErasingBuffer();
-
-		cout << "____________________________";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "First Name    :" << Client.FirstName;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Last Name     :" << Client.LastName;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Full Name     :" << Client.FullName();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Email         :" << Client.Email;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Phone         :" << Client.Phone;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Acc. Number   :" << Client.AccountNumber();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Password      :" << Client.PinCode;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "Balance       :" << Client.AccountBalance;
-
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << "____________________________";
-
-	}
+    }
 
 public:
-	static void ShowFindClientScreen() {
 
-		if (!_CheckAccessRights(clsUser::enPermissions::FindClient)) {
-			return;
-		}
+    static void ShowFindClientScreen()
+    {
+        if (!CheckAccessRights(clsUser::enPermissions::pFindClient))
+        {
+            return;
+        }
 
-		_DrawHeader("\t\t\t\t\t   Find Client Screen");
+        _DrawScreenHeader("\tFind Client Screen");
 
-		string AccountNumber = _ReadAccountNumber();
+        string AccountNumber;
+        cout << "\nPlease Enter Account Number: ";
+        AccountNumber = clsInputValidate::ReadString();
+        while (!clsBankClient::IsClientExist(AccountNumber))
+        {
+            cout << "\nAccount number is not found, choose another one: ";
+            AccountNumber = clsInputValidate::ReadString();
+        }
 
-		clsBankClient Client = clsBankClient::Find(AccountNumber);
+        clsBankClient Client1 = clsBankClient::Find(AccountNumber);
 
-		if (!Client.IsEmpty()) {
-			clsUtil::NewLineWithoutErasingBuffer();
-			cout << "Client Found :-)";
-		}
-		else
-		{
-			clsUtil::NewLineWithoutErasingBuffer();
-			cout << "Client Not Found :-)";
-		}
+        if (!Client1.IsEmpty())
+        {
+            cout << "\nClient Found :-)\n";
+        }
+        else
+        {
+            cout << "\nClient Was not Found :-(\n";
+        }
 
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
+        _PrintClient(Client1);
 
-		_PrintClientCard(Client);
+    }
 
-	}
 };
 

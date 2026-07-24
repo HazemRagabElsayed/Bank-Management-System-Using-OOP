@@ -244,14 +244,5 @@ public:
 
     }
 
-    static void NewLineWithoutErasingBuffer() {
-        cout << "\n";
-    }
-
-    static void NewLineAndEraseBuffer() {
-        cout << endl;
-    }
-
-
 };
 

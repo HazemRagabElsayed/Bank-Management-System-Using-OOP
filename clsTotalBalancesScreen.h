@@ -1,62 +1,61 @@
 #pragma once
-
+#include <iostream>
 #include "clsScreen.h"
+#include "clsBankClient.h"
+#include <iomanip>
+#include "clsUtil.h"
 
 class clsTotalBalancesScreen : protected clsScreen
 {
+
 private:
 
-	static void _PrintClientRecord(clsBankClient& Client) {
-
-		cout << left << setw(20) << "" << setw(30) << "| " + Client.AccountNumber()
-			<< setw(40) << "| " + Client.FullName();
-		cout << "| " << setw(20) << left << Client.AccountBalance;
-
-	}
+    static void PrintClientRecordBalanceLine(clsBankClient Client)
+    {
+        cout << setw(25) << left << "" << "| " << setw(15) << left << Client.AccountNumber();
+        cout << "| " << setw(40) << left << Client.FullName();
+        cout << "| " << setw(12) << left << Client.AccountBalance;
+    }
 
 public:
-	static void ShowTotalBalancesScreen() {
 
-		vector <clsBankClient> Clients = clsBankClient::GetClientsList();
-		float TotalBalances = clsBankClient::GetTotalBalances();
+    static void ShowTotalBalances()
+    {
 
-		_DrawHeader("\t\t\t\t\t\tBalances List Screen",
-			"\t\t\t\t\t\t(" + to_string(Clients.size()) + ")" + "  Client(s).");
+        vector <clsBankClient> vClients = clsBankClient::GetClientsList();
 
-		cout << left << setw(12) << "" << "_________________________________________________________________________________________________";
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << left << setw(20) << "" << setw(30) << "| Account Number"
-			<< setw(40) << "| Client Name"
-			<< setw(20) << "| Balance";
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << left << setw(12) << "" << "_________________________________________________________________________________________________";
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
+        string Title = "\t  Balances List Screen";
+        string SubTitle = "\t    (" + to_string(vClients.size()) + ") Client(s).";
 
-		if (Clients.size() != 0) {
+        _DrawScreenHeader(Title, SubTitle);
 
-			for (clsBankClient& Client : Clients) {
+        cout << setw(25) << left << "" << "\n\t\t_______________________________________________________";
+        cout << "__________________________\n" << endl;
 
-				_PrintClientRecord(Client);
-				clsUtil::NewLineWithoutErasingBuffer();
+        cout << setw(25) << left << "" << "| " << left << setw(15) << "Accout Number";
+        cout << "| " << left << setw(40) << "Client Name";
+        cout << "| " << left << setw(12) << "Balance";
+        cout << setw(25) << left << "" << "\t\t_______________________________________________________";
+        cout << "__________________________\n" << endl;
 
-			}
+        double TotalBalances = clsBankClient::GetTotalBalances();
 
-		}
-		else {
-			cout << "No Data is available";
-		}
+        if (vClients.size() == 0)
+            cout << "\t\t\t\tNo Clients Available In the System!";
+        else
 
-		
+            for (clsBankClient Client : vClients)
+            {
+                PrintClientRecordBalanceLine(Client);
+                cout << endl;
+            }
 
-		cout << left << setw(12) << "" << "_________________________________________________________________________________________________";
-		clsUtil::NewLineWithoutErasingBuffer();
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << left << setw(80) << "" << "Total Balances = " << TotalBalances;
-		clsUtil::NewLineWithoutErasingBuffer();
-		cout << left << setw(50) << "" << "( " << clsUtil::NumberToText(TotalBalances) << " )";
+        cout << setw(25) << left << "" << "\n\t\t_______________________________________________________";
+        cout << "__________________________\n" << endl;
 
-	}
+        cout << setw(8) << left << "" << "\t\t\t\t\t\t\t     Total Balances = " << TotalBalances << endl;
+        cout << setw(8) << left << "" << "\t\t\t\t  ( " << clsUtil::NumberToText(TotalBalances) << ")";
+    }
+
 };
 
